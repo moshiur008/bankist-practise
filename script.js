@@ -12,6 +12,8 @@ const tabs = document.querySelectorAll('.operations__tab');
 const tabsContainer = document.querySelector('.operations__tab-container');
 const tabsContent = document.querySelectorAll('.operations__content');
 
+const nav = document.querySelector('.nav__links');
+
 ///////////////////////////////////////
 // Modal window
 
@@ -83,8 +85,6 @@ tabsContainer.addEventListener('click', function (e) {
 
 ///////////////////////////////////////
 // menu fade animation
-
-const nav = document.querySelector('.nav__links');
 
 const handleHover = function (e) {
   const link = e.target.closest('.nav__link');
