@@ -13,6 +13,7 @@ const tabsContainer = document.querySelector('.operations__tab-container');
 const tabsContent = document.querySelectorAll('.operations__content');
 
 const nav = document.querySelector('.nav__links');
+const header = document.querySelector('.header');
 
 ///////////////////////////////////////
 // Modal window
@@ -104,7 +105,6 @@ nav.addEventListener('mouseout', handleHover.bind(1));
 ///////////////////////////////////////
 // sticky header
 
-const header = document.querySelector('.header');
 const navHeight = nav.getBoundingClientRect().height;
 
 const headerCallback = function (entries) {
