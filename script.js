@@ -15,6 +15,8 @@ const tabsContent = document.querySelectorAll('.operations__content');
 const nav = document.querySelector('.nav__links');
 const header = document.querySelector('.header');
 
+const allSections = document.querySelectorAll('.section');
+
 ///////////////////////////////////////
 // Modal window
 
@@ -120,3 +122,24 @@ const headerObserver = new IntersectionObserver(headerCallback, {
 });
 
 headerObserver.observe(header);
+
+///////////////////////////////////////
+// section reveal
+
+const sectionReveal = function (entries, observer) {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.remove('section--hidden');
+    observer.unobserve(entry);
+  });
+};
+
+const sectionObserver = new IntersectionObserver(sectionReveal, {
+  root: null,
+  threshold: 0.15,
+});
+
+allSections.forEach(section => {
+  sectionObserver.observe(section);
+  section.classList.add('section--hidden');
+});
